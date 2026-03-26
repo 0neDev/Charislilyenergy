@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charis Energy — Integrated Plasma Gasification System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+:root {
+  --blue:#00d4ff; --violet:#7c3aed; --gold:#f59e0b; --green:#10b981;
+  --amber:#d97706; --teal:#0891b2; --orange:#f97316; --grey:#9ca3af;
+  --red:#ef4444; --eco:#22c55e; --purple:#a855f7; --pink:#f472b6;
+  --bg:#060a10; --panel:#0d1520; --card:#111827;
+  --border:rgba(0,212,255,.15); --text:#e2e8f0; --dim:#64748b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,212,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.022) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0;}
+.page{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:40px 28px;}
+
+/* NAV */
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px;}
+.nav a{font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:.12em;color:var(–dim);border:1px solid rgba(255,255,255,.07);border-radius:4px;padding:5px 14px;text-decoration:none;text-transform:uppercase;transition:all .2s;}
+.nav a:hover{color:var(–blue);border-color:var(–blue);}
+
+/* HEADER */
+header{text-align:center;margin-bottom:52px;padding-bottom:30px;border-bottom:1px solid var(–border);position:relative;}
+header::after{content:’’;position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:280px;height:2px;background:linear-gradient(90deg,transparent,var(–blue),transparent);}
+.co-tag{font-family:‘Share Tech Mono’,monospace;font-size:11px;letter-spacing:.3em;color:var(–blue);margin-bottom:14px;opacity:.8;}
+h1{font-family:‘Orbitron’,monospace;font-size:clamp(20px,3.2vw,36px);font-weight:900;letter-spacing:.07em;color:#fff;line-height:1.15;text-shadow:0 0 60px rgba(0,212,255,.4);margin-bottom:8px;}
+.sub{font-size:12px;color:var(–dim);letter-spacing:.12em;font-family:‘Share Tech Mono’,monospace;}
+.tagline{font-family:‘Orbitron’,monospace;font-size:13px;color:var(–blue);margin:10px 0 4px;letter-spacing:.05em;}
+
+/* SECTION */
+.section{margin-bottom:52px;}
+.sec-label{font-family:‘Orbitron’,monospace;font-size:11px;letter-spacing:.2em;color:var(–dim);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:14px;}
+.sec-label::after{content:’’;flex:1;height:1px;background:linear-gradient(90deg,var(–border),transparent);}
+.sec-label .ac{color:var(–blue);}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:44px;}
+.stat{background:var(–panel);border:1px solid var(–border);border-radius:7px;padding:18px 12px;text-align:center;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.stat:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(0,212,255,.1);}
+.stat::before{content:’’;position:absolute;top:0;left:0;right:0;height:2px;background:var(–ac,var(–blue));}
+.stat-v{font-family:‘Orbitron’,monospace;font-size:24px;font-weight:700;color:var(–ac,var(–blue));text-shadow:0 0 18px var(–ac,rgba(0,212,255,.5));}
+.stat-l{font-size:10px;color:var(–dim);letter-spacing:.06em;text-transform:uppercase;margin-top:5px;line-height:1.4;}
+
+/* INTEGRATION SVG */
+.int-wrap{background:var(–panel);border:1px solid var(–border);border-radius:12px;padding:28px;margin-bottom:20px;overflow:hidden;position:relative;}
+.int-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,58,237,.06) 0%,transparent 60%);pointer-events:none;}
+.svg-scroll{width:100%;overflow-x:auto;}
+svg.diag{width:100%;min-width:980px;height:auto;}
+
+/* CYLINDER */
+.cyl-wrap{background:var(–panel);border:1px solid rgba(124,58,237,.38);border-radius:12px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden;}
+.cyl-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at center top,rgba(124,58,237,.06) 0%,transparent 65%);pointer-events:none;}
+.cyl-head{display:flex;align-items:center;gap:16px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(124,58,237,.22);}
+.cyl-title{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–violet);}
+.cyl-sub{font-size:11px;color:var(–dim);font-family:‘Share Tech Mono’,monospace;margin-top:2px;}
+.badge{background:linear-gradient(135deg,var(–violet),var(–blue));color:#fff;font-family:‘Orbitron’,monospace;font-size:9px;font-weight:700;padding:4px 12px;border-radius:4px;letter-spacing:.1em;margin-left:auto;box-shadow:0 0 20px rgba(124,58,237,.35);}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.stage{background:var(–bg);border:1px solid var(–sc);border-radius:8px;padding:16px 14px;text-align:center;transition:all .3s;}
+.stage:hover{box-shadow:0 0 28px var(–sc);transform:translateY(-2px);}
+.stg-n{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–sc);opacity:.7;letter-spacing:.1em;}
+.stg-name{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–sc);margin:5px 0;line-height:1.3;}
+.stg-temp{font-family:‘Share Tech Mono’,monospace;font-size:12px;color:#fff;background:rgba(255,255,255,.05);padding:3px 8px;border-radius:3px;display:inline-block;margin-bottom:7px;}
+.stg-desc{font-size:10px;color:var(–dim);line-height:1.55;}
+.heat-banner{background:linear-gradient(90deg,rgba(245,158,11,.06),rgba(245,158,11,.02));border:1px solid rgba(245,158,11,.22);border-radius:6px;padding:10px 16px;display:flex;align-items:center;gap:12px;margin-top:14px;font-size:11px;color:var(–gold);font-family:‘Share Tech Mono’,monospace;}
+
+/* COND TRAIN */
+.cond{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr 20px 1fr;align-items:center;gap:6px;background:rgba(0,212,255,.03);border:1px solid rgba(0,212,255,.1);border-radius:8px;padding:14px;margin-bottom:20px;}
+.cn{background:var(–bg);border:1px solid var(–blue);border-radius:5px;padding:9px 10px;text-align:center;}
+.cn-l{font-family:‘Orbitron’,monospace;font-size:9px;color:var(–blue);margin-bottom:3px;}
+.cn-d{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–dim);}
+.ca{text-align:center;color:var(–blue);font-size:11px;opacity:.6;}
+
+/* POWER */
+.pow-wrap{background:var(–panel);border:2px solid rgba(249,115,22,.32);border-radius:10px;padding:22px 26px;position:relative;overflow:hidden;margin-bottom:20px;}
+.pow-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at right center,rgba(249,115,22,.04) 0%,transparent 60%);pointer-events:none;}
+.pow-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;}
+.pow-title{font-family:‘Orbitron’,monospace;font-size:13px;font-weight:700;color:var(–orange);}
+.pow-grid{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;gap:6px;}
+.pn{background:var(–bg);border:1px solid var(–nc,rgba(249,115,22,.4));border-radius:6px;padding:14px;text-align:center;}
+.pn-l{font-family:‘Orbitron’,monospace;font-size:10px;color:var(–nc,var(–orange));margin-bottom:5px;}
+.pn-v{font-family:‘Share Tech Mono’,monospace;font-size:24px;font-weight:700;color:#fff;}
+.pn-s{font-size:10px;color:var(–dim);margin-top:3px;line-height:1.5;}
+.pa{text-align:center;color:var(–orange);font-size:16px;}
+
+/* COMPOSITION */
+.gcms{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
+.gc-card{background:var(–panel);border:1px solid var(–border);border-radius:8px;padding:18px;}
+.gc-title{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–gc,var(–blue));margin-bottom:3px;letter-spacing:.05em;}
+.gc-sub{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–dim);margin-bottom:14px;}
+.cb{margin-bottom:8px;}
+.cb-lbl{display:flex;justify-content:space-between;margin-bottom:3px;}
+.cb-lbl span:first-child{font-size:10px;color:var(–text);}
+.cb-lbl span:last-child{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–gc,var(–blue));}
+.cb-track{background:rgba(255,255,255,.05);border-radius:2px;height:6px;overflow:hidden;}
+.cb-fill{height:100%;border-radius:2px;background:var(–gc,var(–blue));opacity:.8;}
+.gc-note{margin-top:10px;font-size:10px;color:var(–dim);line-height:1.55;border-top:1px solid rgba(255,255,255,.05);padding-top:8px;}
+
+/* REFINERY */
+.ref-wrap{background:var(–panel);border:1px solid rgba(239,68,68,.28);border-radius:12px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden;}
+.ref-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at bottom right,rgba(239,68,68,.04) 0%,transparent 60%);pointer-events:none;}
+.ref-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.rc{background:var(–bg);border:1px solid var(–rc,rgba(239,68,68,.3));border-radius:7px;padding:16px;border-left:3px solid var(–rc,var(–red));}
+.rc-name{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–rc,var(–red));margin-bottom:8px;}
+.rc-desc{font-size:11px;color:var(–dim);line-height:1.6;}
+.rc-out{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–rc,var(–red));margin-top:8px;opacity:.9;line-height:1.5;}
+
+/* OFFTAKES */
+.ofts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.oft{background:var(–bg);border:1px solid var(–oc);border-radius:8px;padding:16px;text-align:center;position:relative;overflow:hidden;transition:all .3s;}
+.oft:hover{box-shadow:0 0 24px var(–oc);transform:translateY(-2px);}
+.oft::after{content:’’;position:absolute;bottom:0;left:0;right:0;height:2px;background:var(–oc);opacity:.6;}
+.oft-icon{font-size:26px;margin-bottom:7px;}
+.oft-name{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–oc);margin-bottom:5px;letter-spacing:.04em;}
+.oft-desc{font-size:10px;color:var(–dim);line-height:1.5;}
+.oft-vol{font-family:‘Share Tech Mono’,monospace;font-size:11px;color:var(–oc);margin-top:7px;font-weight:700;}
+.oft-price{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–dim);margin-top:3px;}
+
+/* REVENUE */
+.rev-wrap{background:var(–panel);border:1px solid var(–border);border-radius:12px;padding:26px;margin-bottom:20px;}
+.rev-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;}
+.rt{width:100%;border-collapse:collapse;}
+.rt th{font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–dim);letter-spacing:.1em;padding:8px 10px;border-bottom:1px solid var(–border);text-align:left;text-transform:uppercase;}
+.rt td{font-size:12px;padding:10px 10px;border-bottom:1px solid rgba(255,255,255,.04);line-height:1.4;}
+.rt tr:hover td{background:rgba(255,255,255,.02);}
+.rt td:not(:first-child){font-family:‘Share Tech Mono’,monospace;text-align:right;}
+.rt .tot{background:rgba(0,212,255,.05);}
+.rt .tot td{color:var(–blue)!important;font-weight:700;border-top:1px solid rgba(0,212,255,.28)!important;}
+.stabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.stab{font-family:‘Share Tech Mono’,monospace;font-size:10px;letter-spacing:.08em;padding:6px 16px;border-radius:4px;cursor:pointer;border:1px solid var(–border);color:var(–dim);background:transparent;transition:all .2s;text-transform:uppercase;}
+.stab.active,.stab:hover{background:var(–blue);color:#000;border-color:var(–blue);font-weight:700;}
+.bar-chart{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-lbl{font-size:10px;color:var(–dim);width:130px;flex-shrink:0;font-family:‘Share Tech Mono’,monospace;}
+.bar-track{flex:1;background:rgba(255,255,255,.05);border-radius:3px;height:18px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width 1.2s ease;}
+.bar-fill span{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:#000;font-weight:700;white-space:nowrap;}
+.roi-box{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,58,237,.06));border:1px solid rgba(0,212,255,.22);border-radius:8px;padding:18px 20px;margin-top:16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap;}
+.roi-num{font-family:‘Orbitron’,monospace;font-size:36px;font-weight:900;color:var(–blue);text-shadow:0 0 30px rgba(0,212,255,.4);}
+.roi-lbl{font-size:11px;color:var(–dim);font-family:‘Share Tech Mono’,monospace;line-height:1.7;}
+.assum-box{background:rgba(0,212,255,.03);border:1px solid rgba(0,212,255,.1);border-radius:7px;padding:14px;margin-top:14px;}
+.assum-title{font-family:‘Orbitron’,monospace;font-size:10px;color:var(–blue);margin-bottom:8px;}
+#assum{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–dim);line-height:1.9;}
+
+/* ECOLOGICAL */
+.eco-wrap{background:var(–panel);border:1px solid rgba(34,197,94,.2);border-radius:12px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden;}
+.eco-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at top left,rgba(34,197,94,.04) 0%,transparent 60%);pointer-events:none;}
+.eco-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.eco-card{background:var(–bg);border:1px solid rgba(34,197,94,.16);border-radius:8px;padding:16px;border-left:3px solid var(–eco);}
+.eco-icon{font-size:22px;margin-bottom:8px;}
+.eco-title{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–eco);margin-bottom:7px;letter-spacing:.04em;}
+.eco-desc{font-size:11px;color:var(–dim);line-height:1.6;}
+.eco-metric{font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–eco);margin-top:8px;border-top:1px solid rgba(34,197,94,.1);padding-top:7px;}
+
+/* ECONOMIC */
+.econ-wrap{background:var(–panel);border:1px solid rgba(245,158,11,.2);border-radius:12px;padding:26px;margin-bottom:20px;position:relative;overflow:hidden;}
+.econ-wrap::before{content:’’;position:absolute;inset:0;background:radial-gradient(ellipse at bottom right,rgba(245,158,11,.04) 0%,transparent 60%);pointer-events:none;}
+.econ-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.econ-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.econ-item:last-child{border-bottom:none;}
+.econ-dot{width:6px;height:6px;border-radius:50%;background:var(–gold);flex-shrink:0;margin-top:5px;}
+.econ-title{font-size:13px;font-weight:700;color:var(–text);margin-bottom:3px;}
+.econ-desc{font-size:11px;color:var(–dim);line-height:1.6;}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.kpi{background:var(–bg);border:1px solid rgba(245,158,11,.18);border-radius:7px;padding:14px;text-align:center;}
+.kpi-v{font-family:‘Orbitron’,monospace;font-size:20px;font-weight:700;color:var(–gold);text-shadow:0 0 16px rgba(245,158,11,.4);}
+.kpi-l{font-size:10px;color:var(–dim);margin-top:4px;letter-spacing:.05em;line-height:1.4;}
+
+/* IMPROVEMENTS */
+.imps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.imp{background:var(–panel);border:1px solid var(–border);border-radius:8px;padding:16px;border-left:3px solid var(–ic,var(–blue));}
+.imp-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.imp-num{font-family:‘Orbitron’,monospace;font-size:10px;font-weight:700;color:var(–ic,var(–blue));width:22px;height:22px;border:1px solid var(–ic,var(–blue));border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.imp-title{font-size:12px;font-weight:700;color:#fff;letter-spacing:.03em;}
+.imp-desc{font-size:11px;color:var(–dim);line-height:1.6;}
+.imp-gain{margin-top:7px;font-family:‘Share Tech Mono’,monospace;font-size:10px;color:var(–ic,var(–blue));}
+
+/* ANIMATIONS */
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+@keyframes flow{0%{stroke-dashoffset:100;}100%{stroke-dashoffset:0;}}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(–eco);display:inline-block;animation:pulse 2s ease-in-out infinite;}
+.flow-path{stroke-dasharray:8 4;animation:flow 2s linear infinite;}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(–border);display:flex;justify-content:space-between;align-items:center;font-family:‘Share Tech Mono’,monospace;font-size:9px;color:var(–dim);opacity:.7;flex-wrap:wrap;gap:8px;}
+
+@media(max-width:1000px){
+.stats,.stages,.ofts{grid-template-columns:repeat(2,1fr);}
+.gcms,.ref-grid,.eco-grid,.imps{grid-template-columns:1fr 1fr;}
+.pow-grid,.rev-grid,.econ-grid{grid-template-columns:1fr;}
+.pa{transform:rotate(90deg);}
+.cond{grid-template-columns:1fr;} .ca{transform:rotate(90deg);}
+}
+@media(max-width:600px){
+.stats,.stages,.ofts,.gcms,.ref-grid,.eco-grid,.imps{grid-template-columns:1fr;}
+}
+</style>
+
+</head>
+<body>
+<div class="page">
+
+<nav class="nav">
+  <a href="#overview">Overview</a>
+  <a href="#system">System</a>
+  <a href="#refining">On-Site Refining</a>
+  <a href="#offtakes">Offtakes</a>
+  <a href="#revenue">Revenue</a>
+  <a href="#ecology">Ecological</a>
+  <a href="#economic">Economic</a>
+  <a href="#improvements">Improvements</a>
+</nav>
+
+<header>
+  <div class="co-tag">Charis Energy Co. · Est. 2023 · Confidential · For Your Eyes Only</div>
+  <h1>INTEGRATED PLASMA GASIFICATION SYSTEM</h1>
+  <div class="tagline">BARBADOS — A TRANSFORMATIONAL SOLUTION</div>
+  <div class="sub">Carbon Negative · Zero Emission · Closed-Loop · On-Site Refining · 1 MW/hr</div>
+</header>
+
+<!-- STATS -->
+
+<div class="stats" id="overview">
+  <div class="stat" style="--ac:var(--blue)"><div class="stat-v">1 MW</div><div class="stat-l">Gross Generation / hr</div></div>
+  <div class="stat" style="--ac:var(--green)"><div class="stat-v">700 kW</div><div class="stat-l">Net Export / hr Continuous</div></div>
+  <div class="stat" style="--ac:var(--gold)"><div class="stat-v">40T</div><div class="stat-l">US Tons Processed / Day</div></div>
+  <div class="stat" style="--ac:var(--grey)"><div class="stat-v">5+</div><div class="stat-l">Revenue Streams</div></div>
+  <div class="stat" style="--ac:var(--eco)"><div class="stat-v">Zero</div><div class="stat-l">Fossil Fuel Input</div></div>
+  <div class="stat" style="--ac:var(--purple)"><div class="stat-v">40×</div><div class="stat-l">Land Efficiency vs Solar</div></div>
+</div>
+
+<!-- ── INTEGRATION DIAGRAM ── -->
+
+<div class="section" id="system">
+<div class="sec-label"><span class="ac">01</span> System Integration Overview</div>
+<div class="int-wrap">
+<div class="svg-scroll">
+<svg class="diag" viewBox="0 0 1100 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a-bl" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#00d4ff" opacity=".85"/></marker>
+    <marker id="a-gd" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#f59e0b" opacity=".85"/></marker>
+    <marker id="a-gn" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#10b981" opacity=".85"/></marker>
+    <marker id="a-am" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#d97706" opacity=".85"/></marker>
+    <marker id="a-or" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#f97316" opacity=".85"/></marker>
+    <marker id="a-tl" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#0891b2" opacity=".85"/></marker>
+    <marker id="a-gr" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#9ca3af" opacity=".85"/></marker>
+    <filter id="fg"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="fy"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- regions -->
+  <rect x="8"   y="8"  width="185" height="565" rx="8" fill="rgba(16,185,129,.025)"  stroke="rgba(16,185,129,.1)"   stroke-width="1"/>
+  <rect x="205" y="8"  width="365" height="565" rx="8" fill="rgba(124,58,237,.035)"  stroke="rgba(124,58,237,.14)"  stroke-width="1"/>
+  <rect x="583" y="8"  width="215" height="565" rx="8" fill="rgba(239,68,68,.025)"   stroke="rgba(239,68,68,.1)"    stroke-width="1"/>
+  <rect x="812" y="8"  width="280" height="565" rx="8" fill="rgba(249,115,22,.025)"  stroke="rgba(249,115,22,.1)"   stroke-width="1"/>
+  <text x="100"  y="28" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#10b981" opacity=".6" letter-spacing="2">FEEDSTOCK</text>
+  <text x="387"  y="28" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#7c3aed" opacity=".6" letter-spacing="2">PLASMA CYLINDER</text>
+  <text x="690"  y="28" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#ef4444" opacity=".6" letter-spacing="2">ON-SITE REFINING</text>
+  <text x="952"  y="28" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#f97316" opacity=".6" letter-spacing="2">OUTPUTS</text>
+  <!-- feedstock -->
+  <rect x="20" y="46" width="162" height="62" rx="5" fill="#0d1520" stroke="#10b981" stroke-width="1"/>
+  <text x="101" y="68" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#10b981" font-weight="700">SARGASSUM</text>
+  <text x="101" y="83" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="10" fill="#64748b">Pre-dried · shredded</text>
+  <text x="101" y="98" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#10b981" opacity=".7">Primary feedstock</text>
+  <rect x="20" y="125" width="162" height="62" rx="5" fill="#0d1520" stroke="#10b981" stroke-width="1"/>
+  <text x="101" y="147" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#10b981" font-weight="700">SAWMILL SLUDGE</text>
+  <text x="101" y="162" text-anchor="middle" font-family="Rajdhani,sans-serif" font-size="10" fill="#64748b">Government-owned</text>
+  <text x="101" y="177" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#10b981" opacity=".7">Blended at optimum ratio</text>
+  <rect x="20" y="205" width="162" height="44" rx="5" fill="rgba(0,212,255,.04)" stroke="rgba(0,212,255,.18)" stroke-width="1"/>
+  <text x="101" y="224" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#00d4ff">40 US TONS / DAY</text>
+  <text x="101" y="239" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1.65 tons/hr · 14,250 MT/yr</text>
+  <rect x="20" y="265" width="162" height="44" rx="5" fill="#0d1520" stroke="rgba(245,158,11,.42)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="101" y="284" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#f59e0b">♻ FEED PRE-HEAT</text>
+  <text x="101" y="299" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">15–30% energy reduction</text>
+  <!-- feedstock arrows -->
+  <line x1="182" y1="77"  x2="202" y2="77"  stroke="#10b981" stroke-width="1.5" marker-end="url(#a-gn)" class="flow-path"/>
+  <line x1="182" y1="156" x2="202" y2="156" stroke="#10b981" stroke-width="1.5" marker-end="url(#a-gn)" class="flow-path"/>
+  <!-- plasma cylinder -->
+  <rect x="214" y="40" width="345" height="425" rx="8" fill="rgba(124,58,237,.05)" stroke="rgba(124,58,237,.32)" stroke-width="1.5"/>
+  <rect x="224" y="56"  width="152" height="86" rx="5" fill="#060a10" stroke="#a855f7" stroke-width="1"/>
+  <text x="300" y="75"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#a855f7" opacity=".7">STAGE 01</text>
+  <text x="300" y="89"  text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#a855f7" font-weight="700">DRYING &amp;</text>
+  <text x="300" y="103" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#a855f7" font-weight="700">PYROLYSIS</text>
+  <text x="300" y="117" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#64748b">200–500°C</text>
+  <text x="300" y="131" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#a855f7" opacity=".5">Aerogel insulation</text>
+  <rect x="392" y="56"  width="155" height="86" rx="5" fill="#060a10" stroke="#7c3aed" stroke-width="1.5" filter="url(#fg)"/>
+  <text x="469" y="75"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#7c3aed" opacity=".7">STAGE 02</text>
+  <text x="469" y="89"  text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#7c3aed" font-weight="700">PLASMA</text>
+  <text x="469" y="103" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#7c3aed" font-weight="700">GASIFICATION</text>
+  <text x="469" y="117" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#64748b">3,000–8,000°C</text>
+  <text x="469" y="131" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#7c3aed" opacity=".5">W/Cu-Hf electrodes</text>
+  <line x1="376" y1="99" x2="390" y2="99" stroke="#a855f7" stroke-width="1.5" marker-end="url(#a-bl)"/>
+  <rect x="224" y="188" width="152" height="86" rx="5" fill="#060a10" stroke="#0891b2" stroke-width="1"/>
+  <text x="300" y="207" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#0891b2" opacity=".7">STAGE 03</text>
+  <text x="300" y="221" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#0891b2" font-weight="700">CONDENSATION</text>
+  <text x="300" y="235" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#0891b2" font-weight="700">SEPARATION</text>
+  <text x="300" y="249" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#64748b">100–400°C</text>
+  <text x="300" y="263" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#0891b2" opacity=".5">Oil + vinegar condense</text>
+  <rect x="392" y="188" width="155" height="86" rx="5" fill="#060a10" stroke="#f59e0b" stroke-width="1"/>
+  <text x="469" y="207" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#f59e0b" opacity=".7">STAGE 04</text>
+  <text x="469" y="221" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#f59e0b" font-weight="700">SYNGAS &amp;</text>
+  <text x="469" y="235" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#f59e0b" font-weight="700">C CAPTURE</text>
+  <text x="469" y="249" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#64748b">600–900°C</text>
+  <text x="469" y="263" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#f59e0b" opacity=".5">H₂:CO 1.5–2:1</text>
+  <line x1="300" y1="142" x2="300" y2="186" stroke="#a855f7" stroke-width="1.5" marker-end="url(#a-bl)"/>
+  <line x1="469" y1="142" x2="469" y2="186" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#a-bl)"/>
+  <line x1="376" y1="231" x2="390" y2="231" stroke="#0891b2" stroke-width="1.5" marker-end="url(#a-bl)"/>
+  <rect x="224" y="298" width="323" height="48" rx="5" fill="#060a10" stroke="rgba(0,212,255,.2)" stroke-width="1"/>
+  <text x="385" y="318" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#00d4ff" font-weight="700">CYCLONE SEP. → SCRUBBER → CLEAN SYNGAS</text>
+  <text x="385" y="334" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">H₂:CO ≈ 1.5–2:1 · tars and particulates removed before turbine</text>
+  <line x1="300" y1="274" x2="300" y2="296" stroke="#0891b2" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+  <line x1="469" y1="274" x2="469" y2="296" stroke="#f59e0b" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
+  <rect x="224" y="362" width="323" height="52" rx="5" fill="rgba(245,158,11,.04)" stroke="rgba(245,158,11,.2)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="385" y="383" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#f59e0b">♻ DUAL HEAT RECOVERY LOOPS</text>
+  <text x="385" y="397" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Exhaust → feed preheat · Condenser heat → Stage 1 drying</text>
+  <text x="385" y="411" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#f59e0b" opacity=".8">Reduces plasma demand 15–30%</text>
+  <path d="M224,390 C160,390 145,282 101,282" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a-gd)" fill="none" opacity=".55"/>
+  <!-- cylinder → refining -->
+  <line x1="547" y1="231" x2="580" y2="231" stroke="#d97706" stroke-width="1.5" marker-end="url(#a-am)"/>
+  <line x1="547" y1="263" x2="580" y2="263" stroke="#0891b2" stroke-width="1.5" marker-end="url(#a-tl)"/>
+  <line x1="547" y1="305" x2="580" y2="305" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a-gr)"/>
+  <line x1="547" y1="322" x2="580" y2="335" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a-gd)" class="flow-path"/>
+  <text x="549" y="224" font-family="Share Tech Mono,monospace" font-size="8" fill="#d97706">OIL</text>
+  <text x="549" y="256" font-family="Share Tech Mono,monospace" font-size="8" fill="#0891b2">VIN</text>
+  <text x="549" y="298" font-family="Share Tech Mono,monospace" font-size="8" fill="#9ca3af">C</text>
+  <text x="549" y="328" font-family="Share Tech Mono,monospace" font-size="8" fill="#f59e0b">GAS</text>
+  <!-- on-site refining -->
+  <rect x="590" y="40" width="208" height="462" rx="8" fill="rgba(239,68,68,.03)" stroke="rgba(239,68,68,.2)" stroke-width="1.5"/>
+  <rect x="600" y="56"  width="188" height="80" rx="5" fill="#060a10" stroke="#ef4444" stroke-width="1"/>
+  <text x="694" y="75"  text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#ef4444" font-weight="700">FRACTIONAL DISTILLATION</text>
+  <text x="694" y="89"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Bio-oil separation column</text>
+  <text x="694" y="103" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1,252,600 L diesel/yr</text>
+  <text x="694" y="117" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#d97706">Heavy fuel oil + light solvent</text>
+  <rect x="600" y="152" width="188" height="80" rx="5" fill="#060a10" stroke="#9ca3af" stroke-width="1"/>
+  <text x="694" y="171" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#9ca3af" font-weight="700">CARBON ACTIVATION</text>
+  <text x="694" y="185" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Steam/CO₂ at 800–1000°C</text>
+  <text x="694" y="199" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">3,880 MT biochar/yr</text>
+  <text x="694" y="213" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#9ca3af">→ Premium activated carbon</text>
+  <rect x="600" y="248" width="188" height="80" rx="5" fill="#060a10" stroke="#0891b2" stroke-width="1"/>
+  <text x="694" y="267" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#0891b2" font-weight="700">VINEGAR PURIFICATION</text>
+  <text x="694" y="281" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Distill + bottle on-site</text>
+  <text x="694" y="295" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1,778,000 L/yr crop care</text>
+  <text x="694" y="309" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#0891b2">Acetic acid · Furfural · Phenols</text>
+  <rect x="600" y="344" width="188" height="80" rx="5" fill="#060a10" stroke="#f59e0b" stroke-width="1.5" filter="url(#fy)"/>
+  <text x="694" y="363" text-anchor="middle" font-family="Orbitron,monospace" font-size="9" fill="#f59e0b" font-weight="700">TURBINE POWER GEN.</text>
+  <text x="694" y="377" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Variable Geometry Turbine</text>
+  <text x="694" y="391" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1,000 kW gross generation</text>
+  <text x="694" y="405" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#f59e0b">700 kW net · 300 kW self-loop</text>
+  <!-- refining → outputs -->
+  <line x1="788" y1="96"  x2="808" y2="96"  stroke="#d97706" stroke-width="1.5" marker-end="url(#a-am)"/>
+  <line x1="788" y1="192" x2="808" y2="192" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a-gr)"/>
+  <line x1="788" y1="288" x2="808" y2="288" stroke="#0891b2" stroke-width="1.5" marker-end="url(#a-tl)"/>
+  <line x1="788" y1="384" x2="808" y2="384" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#a-gd)" class="flow-path"/>
+  <!-- outputs -->
+  <rect x="820" y="52"  width="262" height="82" rx="5" fill="#060a10" stroke="#d97706" stroke-width="1"/>
+  <text x="951" y="73"  text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#d97706" font-weight="700">BIOFUEL / HEAVY OIL</text>
+  <text x="951" y="87"  text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1,252,600 L/yr renewable diesel</text>
+  <text x="951" y="101" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Phenols 44.6% high-value fraction</text>
+  <text x="951" y="126" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#d97706">Marine · Industrial · Green fracking</text>
+  <rect x="820" y="150" width="262" height="82" rx="5" fill="#060a10" stroke="#9ca3af" stroke-width="1"/>
+  <text x="951" y="171" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#9ca3af" font-weight="700">ACTIVATED CARBON</text>
+  <text x="951" y="185" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">3,880 MT/yr · premium grade</text>
+  <text x="951" y="199" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Water · Air · Pharma · Mining</text>
+  <text x="951" y="224" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#9ca3af">Agriculture · Soil Enhancement</text>
+  <rect x="820" y="248" width="262" height="82" rx="5" fill="#060a10" stroke="#0891b2" stroke-width="1"/>
+  <text x="951" y="269" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#0891b2" font-weight="700">PYROLIGNEOUS ACID</text>
+  <text x="951" y="283" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">1,778,000 L/yr organic crop care</text>
+  <text x="951" y="297" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Bio-pesticide · Soil conditioner</text>
+  <text x="951" y="322" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#0891b2">Organic HCl alternative · Ag use</text>
+  <rect x="820" y="348" width="262" height="82" rx="5" fill="#060a10" stroke="#f59e0b" stroke-width="2" filter="url(#fy)"/>
+  <text x="951" y="369" text-anchor="middle" font-family="Orbitron,monospace" font-size="10" fill="#f59e0b" font-weight="700">NET ELECTRICITY</text>
+  <text x="951" y="383" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">700 kW continuous · 5.6M kWh/yr</text>
+  <text x="951" y="397" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#64748b">Grid · Desalination · Industrial</text>
+  <text x="951" y="422" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="9" fill="#f59e0b">1 MW/hr vs solar 1 MW/day per 2 ac</text>
+  <!-- self loop -->
+  <path d="M951,348 C951,334 840,330 820,326 C740,320 578,320 560,320 C545,320 543,308 543,300" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a-or)" fill="none" opacity=".5"/>
+  <text x="676" y="316" text-anchor="middle" font-family="Share Tech Mono,monospace" font-size="8" fill="#f97316" opacity=".8">300 kW self-loop</text>
+  <!-- legend -->
+  <rect x="20" y="490" width="555" height="58" rx="5" fill="rgba(255,255,255,.012)" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+  <text x="30" y="506" font-family="Orbitron,monospace" font-size="7" fill="#64748b" letter-spacing="2">FLOW LEGEND</text>
+  <line x1="86"  y1="506" x2="110" y2="506" stroke="#10b981" stroke-width="1.5" marker-end="url(#a-gn)"/>
+  <text x="115" y="509" font-family="Share Tech Mono,monospace" font-size="8" fill="#10b981">Feedstock</text>
+  <line x1="200" y1="506" x2="224" y2="506" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a-gd)"/>
+  <text x="229" y="509" font-family="Share Tech Mono,monospace" font-size="8" fill="#f59e0b">Syngas / heat</text>
+  <line x1="330" y1="506" x2="354" y2="506" stroke="#f97316" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a-or)"/>
+  <text x="359" y="509" font-family="Share Tech Mono,monospace" font-size="8" fill="#f97316">300 kW self-loop</text>
+  <line x1="466" y1="506" x2="490" y2="506" stroke="#ef4444" stroke-width="1.5" marker-end="url(#a-am)"/>
+  <text x="495" y="509" font-family="Share Tech Mono,monospace" font-size="8" fill="#ef4444">Liquid products</text>
+  <line x1="86"  y1="524" x2="110" y2="524" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#a-gr)"/>
+  <text x="115" y="527" font-family="Share Tech Mono,monospace" font-size="8" fill="#9ca3af">Carbon stream</text>
+  <line x1="200" y1="524" x2="224" y2="524" stroke="#0891b2" stroke-width="1.5" marker-end="url(#a-tl)"/>
+  <text x="229" y="527" font-family="Share Tech Mono,monospace" font-size="8" fill="#0891b2">Vinegar stream</text>
+  <line x1="330" y1="524" x2="354" y2="524" stroke="#00d4ff" stroke-width="1.5" marker-end="url(#a-bl)"/>
+  <text x="359" y="527" font-family="Share Tech Mono,monospace" font-size="8" fill="#00d4ff">Process flow</text>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- ── CYLINDER STAGES ── -->
+
+<div class="cyl-wrap">
+  <div class="cyl-head">
+    <div>
+      <div class="cyl-title">ROTATING PLASMA CYLINDER</div>
+      <div class="cyl-sub">Ceramic-lined · Refractory mild steel shell · Modular bolt-together stages · Aerogel/ceramic inter-stage insulation · 40ft × 10ft core footprint</div>
+    </div>
+    <div class="badge">TRL 9 CERTIFIED</div>
+  </div>
+  <div class="stages">
+    <div class="stage" style="--sc:#a855f7"><div class="stg-n">STAGE 01</div><div class="stg-name">DRYING &amp;<br>PYROLYSIS</div><div class="stg-temp">200–500°C</div><div class="stg-desc">Moisture removed. Organics begin thermal decomposition. Feedstock pre-heated via integrated heat exchanger loop, reducing plasma energy demand 15–30%.</div></div>
+    <div class="stage" style="--sc:#7c3aed"><div class="stg-n">STAGE 02</div><div class="stg-name">PLASMA<br>GASIFICATION</div><div class="stg-temp">3,000–8,000°C</div><div class="stg-desc">Tungsten/Cu-hafnium electrodes. IGBT inverter power supply (90–95% efficient). N₂ + H₂ plasma gas blend optimises energy transfer and reduces NOx output.</div></div>
+    <div class="stage" style="--sc:#0891b2"><div class="stg-n">STAGE 03</div><div class="stg-name">CONDENSATION<br>SEPARATION</div><div class="stg-temp">100–400°C</div><div class="stg-desc">Bio-oil and pyroligneous acid condense and separate by fractional temperature gradient. Condenser heat recovered back to Stage 1 drying via second heat loop.</div></div>
+    <div class="stage" style="--sc:#f59e0b"><div class="stg-n">STAGE 04</div><div class="stg-name">SYNGAS &amp;<br>CARBON CAPTURE</div><div class="stg-temp">600–900°C</div><div class="stg-desc">Syngas conditioned (H₂:CO tuned to 1.5–2:1) and routed to turbine. Carbon char collected for activation processing or briquette pressing.</div></div>
+  </div>
+  <div class="heat-banner"><span style="font-size:16px">♻</span><span><strong>DUAL HEAT RECOVERY:</strong>&nbsp;&nbsp;(1) Hot exhaust syngas → inlet feed pre-heater reducing plasma demand 15–30%&nbsp;&nbsp;|&nbsp;&nbsp;(2) Stage 3 condensation heat → Stage 1 drying loop</span></div>
+</div>
+
+<!-- SYNGAS CONDITIONING -->
+
+<div class="cond">
+  <div class="cn"><div class="cn-l">RAW SYNGAS</div><div class="cn-d">From Stage 4</div></div>
+  <div class="ca">▶</div>
+  <div class="cn"><div class="cn-l">CYCLONE SEP.</div><div class="cn-d">Particulate removal</div></div>
+  <div class="ca">▶</div>
+  <div class="cn"><div class="cn-l">GAS SCRUBBER</div><div class="cn-d">Tar + H₂S strip</div></div>
+  <div class="ca">▶</div>
+  <div class="cn"><div class="cn-l">CLEAN SYNGAS</div><div class="cn-d">H₂:CO ≈ 1.5–2:1</div></div>
+</div>
+
+<!-- POWER LOOP -->
+
+<div class="pow-wrap">
+  <div class="pow-head">
+    <span style="font-size:20px">⚡</span>
+    <span class="pow-title">SYNGAS TURBINE · CLOSED-LOOP SELF-POWER · SITE EXPORT</span>
+    <span style="margin-left:auto;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--eco);display:flex;align-items:center;gap:6px;"><span class="live-dot"></span> CLOSED LOOP ACTIVE</span>
+  </div>
+  <div class="pow-grid">
+    <div class="pn" style="--nc:var(--gold)"><div class="pn-l">GROSS GENERATION</div><div class="pn-v">1,000 kW</div><div class="pn-s">Variable Geometry Turbine<br>Continuous per hour</div></div>
+    <div class="pa">▶</div>
+    <div class="pn" style="--nc:var(--orange)"><div class="pn-l">SYSTEM SELF-USE</div><div class="pn-v">300 kW</div><div class="pn-s">Plasma torch + aux systems<br>30% closed-loop</div></div>
+    <div class="pa">▶</div>
+    <div class="pn" style="--nc:var(--green)"><div class="pn-l">NET SITE EXPORT</div><div class="pn-v">700 kW</div><div class="pn-s">Available continuous<br>70% surplus · 5.6M kWh/yr</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ── PRODUCT COMPOSITION ── -->
+
+<div class="section">
+<div class="sec-label"><span class="ac">02</span> Verified Product Composition</div>
+<div class="gcms">
+  <div class="gc-card" style="--gc:var(--amber)">
+    <div class="gc-title">🛢 BIO-OIL COMPOSITION</div>
+    <div class="gc-sub">Laboratory GC-MS Analysis · Duplicate verification</div>
+    <div class="cb"><div class="cb-lbl"><span>Phenols (high value)</span><span>44.64%</span></div><div class="cb-track"><div class="cb-fill" style="width:44.64%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Organic Acids</span><span>12.27%</span></div><div class="cb-track"><div class="cb-fill" style="width:12.27%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Toluene Derivatives</span><span>7.47%</span></div><div class="cb-track"><div class="cb-fill" style="width:7.47%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Ketones</span><span>4.79%</span></div><div class="cb-track"><div class="cb-fill" style="width:4.79%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Aldehydes</span><span>4.37%</span></div><div class="cb-track"><div class="cb-fill" style="width:4.37%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Quinones</span><span>3.15%</span></div><div class="cb-track"><div class="cb-fill" style="width:3.15%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Furans</span><span>1.78%</span></div><div class="cb-track"><div class="cb-fill" style="width:1.78%"></div></div></div>
+    <div class="gc-note">Key high-value compounds: Vanillic acid 8.51% · 2,6-Dimethoxyphenol 9.31% · Isoeugenol 6.5% · Guaiacol 3.40% · Eugenol 1.56%. Strong phenol dominance supports premium fractionation markets.</div>
+  </div>
+  <div class="gc-card" style="--gc:var(--teal)">
+    <div class="gc-title">🧪 WOOD VINEGAR COMPOSITION</div>
+    <div class="gc-sub">Laboratory GC-MS Analysis · Pyroligneous acid sample</div>
+    <div class="cb"><div class="cb-lbl"><span>Organic Acids</span><span>32.67%</span></div><div class="cb-track"><div class="cb-fill" style="width:32.67%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Phenols</span><span>23.01%</span></div><div class="cb-track"><div class="cb-fill" style="width:23.01%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Aldehydes (incl. Furfural 10.3%)</span><span>12.52%</span></div><div class="cb-track"><div class="cb-fill" style="width:12.52%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Furans</span><span>8.14%</span></div><div class="cb-track"><div class="cb-fill" style="width:8.14%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Ketones</span><span>6.90%</span></div><div class="cb-track"><div class="cb-fill" style="width:6.9%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Esters</span><span>1.57%</span></div><div class="cb-track"><div class="cb-fill" style="width:1.57%"></div></div></div>
+    <div class="gc-note">Dominant acids: Acetic acid 23.58% · Propanoic acid 1.93%. 27% phenol content qualifies for medical and pharmaceutical applications. Strong organic acid content supports agricultural bio-pesticide market.</div>
+  </div>
+  <div class="gc-card" style="--gc:var(--grey)">
+    <div class="gc-title">🪨 CARBON OUTPUT — ACTIVATION PATHWAY</div>
+    <div class="gc-sub">Laboratory analysis · Pre- and post-activation comparison</div>
+    <div class="cb"><div class="cb-lbl"><span>Current Iodine No.</span><span>232 mg/g</span></div><div class="cb-track"><div class="cb-fill" style="width:23.2%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Premium target (post-activation)</span><span>600+ mg/g</span></div><div class="cb-track"><div class="cb-fill" style="width:60%;opacity:.25;border:1px dashed #9ca3af"></div></div></div>
+    <div class="cb" style="margin-top:10px"><div class="cb-lbl"><span>Current Surface Area</span><span>225–315 m²/g</span></div><div class="cb-track"><div class="cb-fill" style="width:31.5%"></div></div></div>
+    <div class="cb"><div class="cb-lbl"><span>Premium target</span><span>500+ m²/g</span></div><div class="cb-track"><div class="cb-fill" style="width:50%;opacity:.25;border:1px dashed #9ca3af"></div></div></div>
+    <div class="gc-note">Steam or CO₂ activation at 800–1000°C upgrades char to premium activated carbon grade. 3,880 MT/yr output available for water and air purification, pharmaceutical, cosmetic, agricultural, and green mining applications.</div>
+  </div>
+</div>
+</div>
+
+<!-- ── ON-SITE REFINING ── -->
+
+<div class="section" id="refining">
+<div class="sec-label"><span class="ac">03</span> On-Site Refining</div>
+<div class="ref-wrap">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(239,68,68,.16);">
+    <span style="font-size:20px">🏭</span>
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--red);">ON-SITE REFINING OPERATIONS</div>
+      <div style="font-size:11px;color:var(--dim);font-family:'Share Tech Mono',monospace;margin-top:2px;">Integrated downstream processing · maximises per-unit value of all four offtake streams at point of production</div>
+    </div>
+  </div>
+  <div class="ref-grid">
+    <div class="rc" style="--rc:var(--amber)">
+      <div class="rc-name">🛢 FRACTIONAL DISTILLATION</div>
+      <div class="rc-desc">A fractional distillation column processes the bio-oil stream by boiling point separation. The verified 44.64% phenol content opens access to pharmaceutical and medical premium markets. The light fraction (naphtha-equivalent) serves as industrial solvent, green fracking fluid substitute, or fuel additive. The heavy fraction is refined to a diesel-equivalent suitable for marine, industrial, or transport use.</div>
+      <div class="rc-out">Volume: 1,252,600 L/yr diesel · 1,990,000 L/yr SAF equiv<br>Key compounds: Vanillic acid 8.51% · 2,6-Dimethoxyphenol 9.31%<br>Markets: Marine fuel · Green fracking · Pharma · Industrial solvent</div>
+    </div>
+    <div class="rc" style="--rc:var(--grey)">
+      <div class="rc-name">🪨 CARBON ACTIVATION UNIT</div>
+      <div class="rc-desc">Raw char is routed to an activation chamber using steam or CO₂ at 800–1000°C, upgrading from standard char to premium activated carbon. 3,880 MT/yr of char is produced annually. Post-activation product targets water purification, air filtration, pharmaceutical applications (toxin control, teeth whitening), cosmetics, agricultural soil enhancement, and green mineral extraction. Unactivated char is cold-pressed into charcoal briquettes for the local fuel market.</div>
+      <div class="rc-out">Volume: 3,880 MT/yr biochar available<br>Activation toggle based on market demand<br>Markets: Water/air purification · Pharma · Ag soil · Green mining</div>
+    </div>
+    <div class="rc" style="--rc:var(--teal)">
+      <div class="rc-name">🧪 VINEGAR PURIFICATION LINE</div>
+      <div class="rc-desc">Pyroligneous acid is distilled and purified on-site, then bottled and labelled for the agricultural market as certified organic bio-pesticide and soil conditioner. The verified 27% phenol content and 32.67% organic acid composition (dominated by acetic acid at 23.58%) makes this product a premium natural input. Crude wood vinegar is also blended as an organic herbicide component and as a green organic alternative to hydrochloric acid.</div>
+      <div class="rc-out">Volume: 1,778,000 L/yr · Acetic acid 23.58% · Furfural 10.33%<br>Phenols 23.01% → pharma/medical pathway<br>Markets: Bio-pesticide · Soil conditioner · Organic HCl alt</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── OFFTAKES ── -->
+
+<div class="section" id="offtakes">
+<div class="sec-label"><span class="ac">04</span> Revenue Offtake Streams</div>
+<div class="ofts">
+  <div class="oft" style="--oc:var(--grey)"><div class="oft-icon">🪨</div><div class="oft-name">CARBON / CHAR</div><div class="oft-desc">Premium activated carbon for water purification, air filtration, pharmaceutical, cosmetics, agricultural soil, and green mineral extraction. Or charcoal briquettes for local fuel market.</div><div class="oft-vol">3,880 MT/yr</div><div class="oft-price">Activation: 10–50× price uplift vs raw char</div></div>
+  <div class="oft" style="--oc:var(--teal)"><div class="oft-icon">🧪</div><div class="oft-name">PYROLIGNEOUS ACID</div><div class="oft-desc">Purified wood vinegar bottled as organic bio-pesticide and soil conditioner. 27% phenols for medical applications. Organic herbicide and HCl alternative. GC-MS verified composition.</div><div class="oft-vol">1,778,000 L/yr</div><div class="oft-price">Growing global agricultural demand</div></div>
+  <div class="oft" style="--oc:var(--amber)"><div class="oft-icon">🛢️</div><div class="oft-name">BIOFUEL / HEAVY OIL</div><div class="oft-desc">On-site fractionated into light (solvent/fuel additive/green fracking fluid) and heavy (diesel-equivalent) streams. 44.64% phenol bio-oil opens pharmaceutical premium markets.</div><div class="oft-vol">1,252,600 L/yr diesel</div><div class="oft-price">+ 1,990,000 L/yr SAF equiv</div></div>
+  <div class="oft" style="--oc:var(--gold)"><div class="oft-icon">⚡</div><div class="oft-name">NET ELECTRICITY</div><div class="oft-desc">700 kW continuous after 300 kW closed-loop self-consumption. 5,600,000 kWh/yr at 8,000 hrs. Powers desalination, grid tie-in, or industrial. 40× land efficiency vs solar.</div><div class="oft-vol">700 kW / 5.6M kWh/yr</div><div class="oft-price">Continuous base-load generation</div></div>
+</div>
+</div>
+
+<!-- ── REVENUE ── -->
+
+<div class="section" id="revenue">
+<div class="sec-label"><span class="ac">05</span> Revenue Projections</div>
+<div class="rev-wrap">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+    <div style="font-family:'Orbitron',monospace;font-size:12px;color:var(--text);">ANNUAL REVENUE MODEL · SINGLE MODULE · 8,000 HRS/YR</div>
+    <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--dim);margin-left:auto;">Volumes based on verified module throughput data. All scenarios assume 8,000 operating hours per year.</div>
+  </div>
+  <div class="stabs" id="tabs">
+    <button class="stab active" onclick="show('base',this)">Base Case</button>
+    <button class="stab" onclick="show('cons',this)">Conservative</button>
+    <button class="stab" onclick="show('opt',this)">Optimistic</button>
+  </div>
+  <div class="rev-grid">
+    <div>
+      <table class="rt">
+        <thead><tr><th>Revenue Stream</th><th>Volume / yr</th><th>Unit Price</th><th>Annual USD</th></tr></thead>
+        <tbody id="rtb"></tbody>
+      </table>
+      <div class="roi-box">
+        <div><div class="roi-num">242%</div><div class="roi-lbl">Third-party verified ROI<br>at 98% confidence interval<br>Technology Readiness Level: 9</div></div>
+        <div style="border-left:1px solid rgba(0,212,255,.2);padding-left:22px;">
+          <div style="font-family:'Orbitron',monospace;font-size:22px;font-weight:700;color:var(--green);">450%</div>
+          <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);line-height:1.7;">ROI ceiling with<br>&gt;90% confidence<br>under extended model</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;margin-bottom:14px;">REVENUE MIX BY STREAM</div>
+      <div class="bar-chart" id="bch"></div>
+      <div class="assum-box">
+        <div class="assum-title">SCENARIO ASSUMPTIONS</div>
+        <div id="assum"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── ECOLOGICAL ── -->
+
+<div class="section" id="ecology">
+<div class="sec-label"><span class="ac">06</span> Ecological Impact</div>
+<div class="eco-wrap">
+  <div style="font-family:'Orbitron',monospace;font-size:12px;color:var(--eco);margin-bottom:18px;">ENVIRONMENTAL BENEFITS · BARBADOS ECOSYSTEM RESTORATION</div>
+  <div class="eco-grid">
+    <div class="eco-card"><div class="eco-icon">🌊</div><div class="eco-title">SARGASSUM REMOVAL</div><div class="eco-desc">The system directly consumes sargassum as primary feedstock at 40 US tons/day, converting a highly acidic, hydrogen-sulphide-producing coastal hazard into clean energy and marketable products. Continuous removal protects Barbados beaches, marine ecosystems, and coastal communities year-round.</div><div class="eco-metric">~14,600 US tons removed per year · Continuous coastal protection</div></div>
+    <div class="eco-card"><div class="eco-icon">🪸</div><div class="eco-title">CORAL REEF PROTECTION</div><div class="eco-desc">Sargassum removal directly reduces the acidification and hypoxic conditions it creates near the reef. The 3,880 MT/yr biochar output applied to agricultural land reduces nitrogen leaching — a documented driver of Barbados coral degradation — attacking both primary reef threats simultaneously.</div><div class="eco-metric">Dual action: sargassum acid load reduction + farmland N-leach mitigation</div></div>
+    <div class="eco-card"><div class="eco-icon">💧</div><div class="eco-title">CLEAN WATER SECURITY</div><div class="eco-desc">Barbados desalination plants face rising energy costs that risk the affordability of clean drinking water. The 700 kW net continuous output provides a reliable, cost-stable energy source for desalination operations, directly protecting water access and affordability for Barbadian consumers.</div><div class="eco-metric">700 kW continuous · Major desalination energy offset · Cost-stable water supply</div></div>
+    <div class="eco-card"><div class="eco-icon">🌱</div><div class="eco-title">SOIL REMEDIATION</div><div class="eco-desc">3,880 MT/yr biochar sequesters carbon for hundreds of years and improves soil structure when applied to agricultural land. Applied to Barbados sugar cane land, biochar demonstrates up to 50% crop yield improvement, 50% water use reduction, and 50% fertiliser requirement reduction — directly counteracting the nitrogen cycle that degrades the island's coral substrate.</div><div class="eco-metric">3,880 MT/yr biochar · Up to 50% fertiliser reduction on field application</div></div>
+    <div class="eco-card"><div class="eco-icon">♻️</div><div class="eco-title">ZERO-WASTE PROCESSING</div><div class="eco-desc">100% of feedstock biomass is converted into finished products. Government sawmill refinery sludge — currently a hazardous waste liability — becomes a valuable free or low-cost input. No landfill output. No uncontrolled emissions. Every output stream is a marketable product, eliminating waste disposal cost and liability.</div><div class="eco-metric">100% biomass conversion · Zero landfill · Hazardous waste becomes value</div></div>
+    <div class="eco-card"><div class="eco-icon">🏭</div><div class="eco-title">FOSSIL FUEL DISPLACEMENT</div><div class="eco-desc">700 kW net continuous displaces an equivalent amount of fossil generation from the Barbados grid. 1,252,600 L/yr renewable diesel directly substitutes fossil diesel imports. Organic herbicides and pesticides replace toxic petrochemical equivalents, improving energy independence and reducing the island's exposure to volatile international fossil fuel pricing.</div><div class="eco-metric">700 kW fossil-free · 1.25M L/yr fossil diesel displaced · Toxic chem replacement</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ── ECONOMIC ── -->
+
+<div class="section" id="economic">
+<div class="sec-label"><span class="ac">07</span> Economic Impact</div>
+<div class="econ-wrap">
+  <div style="font-family:'Orbitron',monospace;font-size:12px;color:var(--gold);margin-bottom:20px;">ECONOMIC VALUE · BARBADOS NATIONAL &amp; COMMUNITY BENEFIT</div>
+  <div class="econ-grid">
+    <div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Energy Independence &amp; FX Savings</div><div class="econ-desc">Barbados imports virtually all fossil fuels, creating persistent foreign exchange drain. Each unit generating 700 kW net continuously displaces ~5,600,000 kWh/yr from the import-dependent grid, directly improving the national trade balance and insulating the economy from international oil price volatility.</div></div></div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Government Waste Cost Elimination</div><div class="econ-desc">Sawmill refinery sludge is a current cost and liability for the Barbados government. Converting this hazardous waste stream into feedstock eliminates disposal costs while providing a consistent, low-cost input material, creating a mutually beneficial government partnership structure that strengthens long-term operational viability.</div></div></div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Tourism &amp; Coastal Economy Protection</div><div class="econ-desc">Barbados's primary economic sector is tourism. Sargassum accumulation has caused measurable declines in arrivals and beach revenues across the Caribbean. Systematic sargassum removal at 40 US tons/day protecting beaches and reef visibility delivers an economic protection benefit that multiplies far beyond the direct product revenues.</div></div></div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Agricultural Sector Uplift</div><div class="econ-desc">Barbados's sugar cane and rum production economy benefits directly from 3,880 MT/yr of biochar and 1,778,000 L/yr of organic crop care chemicals at wholesale. Up to 50% reduction in synthetic fertiliser needs reduces input costs and improves farm profitability, strengthening the island's key agricultural export chain.</div></div></div>
+    </div>
+    <div>
+      <div class="kpi-grid" style="margin-bottom:16px;">
+        <div class="kpi"><div class="kpi-v">242%</div><div class="kpi-l">Third-Party Verified ROI<br>98% Confidence Interval</div></div>
+        <div class="kpi"><div class="kpi-v">TRL 9</div><div class="kpi-l">Technology Readiness<br>Highest Level · Certified</div></div>
+        <div class="kpi"><div class="kpi-v">40×</div><div class="kpi-l">Land Efficiency vs Solar<br>1 MW/hr vs 1 MW/day</div></div>
+        <div class="kpi"><div class="kpi-v">5+</div><div class="kpi-l">Revenue Streams<br>Per Single Module</div></div>
+      </div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Export Revenue Potential</div><div class="econ-desc">Activated carbon, purified pyroligneous acid, furfural, vanillic acid, and renewable diesel all serve strong Caribbean, North American, and European export markets with documented high compound annual growth rates. The green and organic credentials of all products command sustainability premiums in global markets.</div></div></div>
+      <div class="econ-item"><div class="econ-dot"></div><div><div class="econ-title">Caribbean Scalability</div><div class="econ-desc">The 40ft × 10ft core footprint and fully modular design enables rapid replication across sargassum-affected Caribbean islands facing identical environmental and economic challenges. Each additional module multiplies both economic and ecological impact with a proven, certified technology base and predictable capital requirements.</div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ── IMPROVEMENTS ── -->
+
+<div class="section" id="improvements">
+<div class="sec-label"><span class="ac">08</span> Design Improvements — Ranked by ROI Impact</div>
+<div class="imps">
+  <div class="imp" style="--ic:var(--grey)"><div class="imp-hd"><div class="imp-num">1</div><div class="imp-title">Carbon Activation</div></div><div class="imp-desc">Upgrading char output via steam or CO₂ activation at 800–1000°C moves the product from standard char to premium activated carbon, unlocking water purification, pharmaceutical, cosmetic, and green mining markets at 10–50× the price per kilogram of raw char.</div><div class="imp-gain">▲ 10–50× price/kg · Highest individual ROI upgrade</div></div>
+  <div class="imp" style="--ic:var(--gold)"><div class="imp-hd"><div class="imp-num">2</div><div class="imp-title">Feed Pre-Heat Loop</div></div><div class="imp-desc">Hot exhaust syngas routed via heat exchanger at the feed inlet pre-heats incoming feedstock. Ceramic fibre and aerogel blanket inter-stage insulation cuts conductive losses at all four stage boundaries. Combined, these reduce plasma energy demand by 15–30% — the highest ROI operational efficiency gain at lowest capital cost.</div><div class="imp-gain">▲ 15–30% plasma energy demand reduction · Lowest capex quick-win</div></div>
+  <div class="imp" style="--ic:var(--blue)"><div class="imp-hd"><div class="imp-num">3</div><div class="imp-title">Syngas Conditioning Train</div></div><div class="imp-desc">Cyclone separator and gas scrubber installed before the turbine removes tars, particulates, and H₂S that degrade turbine components and reduce combustion efficiency. H₂:CO ratio tuned to 1.5–2:1 for maximum energy density in the combustion cycle, protecting the turbine investment and maximising power output.</div><div class="imp-gain">▲ Turbine lifespan protected · Combustion efficiency improved · Lower opex</div></div>
+  <div class="imp" style="--ic:var(--purple)"><div class="imp-hd"><div class="imp-num">4</div><div class="imp-title">Furfural &amp; Vanillic Acid Extraction</div></div><div class="imp-desc">Laboratory GC-MS confirms furfural at 10.33% in wood vinegar and vanillic acid at 8.51% in bio-oil — two of the highest-value individual chemical fractions. Targeted extraction processing of these specific streams represents the largest single chemical revenue opportunity within the full output portfolio.</div><div class="imp-gain">▲ Two highest-value chemical extraction targets confirmed by analysis</div></div>
+  <div class="imp" style="--ic:var(--amber)"><div class="imp-hd"><div class="imp-num">5</div><div class="imp-title">On-Site Refining / Fractionation</div></div><div class="imp-desc">Fractional distillation on the bio-oil stream separates output by boiling point. The 44.64% phenol content confirmed by GC-MS opens pharmaceutical and medical premium markets. Light fraction becomes green fracking fluid substitute or industrial solvent. Increases blended per-litre value across the entire bio-oil output stream.</div><div class="imp-gain">▲ Phenol fractionation → pharma premium · Multiple markets unlocked</div></div>
+  <div class="imp" style="--ic:var(--violet)"><div class="imp-hd"><div class="imp-num">6</div><div class="imp-title">Electrode + PSU Upgrade</div></div><div class="imp-desc">Tungsten or copper-hafnium electrode tips extend service life and significantly reduce unplanned downtime. IGBT inverter power supply achieves 90–95% efficiency versus legacy thyristor designs at 70–80%. N₂ + H₂ plasma gas blend increases energy transfer efficiency while reducing NOx emissions versus air plasma.</div><div class="imp-gain">▲ 10–25% PSU efficiency gain · Reduced replacement cost · Lower NOx</div></div>
+</div>
+</div>
+
+<footer>
+  <span>CHARIS ENERGY CO. · EST. 2023 · CONFIDENTIAL · FOR YOUR EYES ONLY</span>
+  <span style="display:flex;align-items:center;gap:6px;"><span class="live-dot"></span> FULL SYSTEM OVERVIEW</span>
+  <span>ALL INTERNATIONAL RIGHTS RESERVED · NOT FOR SOLICITATION</span>
+</footer>
+</div>
+
+<script>
+const D={
+  base:{
+    rows:[
+      ["Net Electricity (700 kW · 8,000 hrs)","5,600,000 kWh","$0.35/kWh","$1,960,000"],
+      ["Renewable Diesel (on-site refined)","1,252,600 L","$0.65/L","$813,190"],
+      ["Activated Carbon","1,940 MT","$2.00/kg","$3,880,000"],
+      ["Organic Crop Care / Vinegar","1,778,000 L","$0.60/L","$1,066,800"],
+      ["Charcoal Briquettes (remainder)","1,940 MT","$0.15/kg","$291,000"],
+      ["Green Chemicals / SAF","1,990,000 L","$0.20/L","$398,000"],
+    ],
+    total:"$8,409,000",
+    bars:[
+      {l:"Activated Carbon",p:46,c:"var(--grey)"},
+      {l:"Electricity",p:23.3,c:"var(--gold)"},
+      {l:"Vinegar / Crop Care",p:12.7,c:"var(--teal)"},
+      {l:"Renewable Diesel",p:9.7,c:"var(--amber)"},
+      {l:"Green Chem / SAF",p:4.7,c:"var(--blue)"},
+      {l:"Briquettes",p:3.5,c:"var(--dim)"},
+    ],
+    notes:["700 kW net · 8,000 operating hrs/yr","50% char activated at $2.00/kg","50% char pressed to briquettes","Vinegar at crop-care market rate","Diesel at conservative refined rate","On-site refining fully operational"]
+  },
+  cons:{
+    rows:[
+      ["Net Electricity (700 kW · 8,000 hrs)","5,600,000 kWh","$0.28/kWh","$1,568,000"],
+      ["Bio-Oil (un-fractionated)","1,252,600 L","$0.45/L","$563,670"],
+      ["Charcoal Briquettes (no activation)","3,880 MT","$0.12/kg","$465,600"],
+      ["Crude Vinegar (un-purified)","1,778,000 L","$0.20/L","$355,600"],
+      ["Green Chemicals","1,990,000 L","$0.10/L","$199,000"],
+    ],
+    total:"$3,151,870",
+    bars:[
+      {l:"Electricity",p:49.7,c:"var(--gold)"},
+      {l:"Bio-Oil",p:17.9,c:"var(--amber)"},
+      {l:"Briquettes",p:14.8,c:"var(--grey)"},
+      {l:"Crude Vinegar",p:11.3,c:"var(--teal)"},
+      {l:"Green Chem",p:6.3,c:"var(--blue)"},
+    ],
+    notes:["No activated carbon upgrade yet","No on-site refining column","Crude vinegar — no purification","700 kW net corrected figure","Most conservative scenario","All upgrades represent pure upside"]
+  },
+  opt:{
+    rows:[
+      ["Net Electricity (700 kW · 8,000 hrs)","5,600,000 kWh","$0.42/kWh","$2,352,000"],
+      ["Premium Activated Carbon","3,880 MT","$4.50/kg","$17,460,000"],
+      ["Purified Pyroligneous Acid","1,778,000 L","$4.00/L","$7,112,000"],
+      ["Heavy Fuel Oil (refined)","900,000 L","$0.90/L","$810,000"],
+      ["Light Fraction (green fracking fluid)","352,600 L","$2.00/L","$705,200"],
+      ["Furfural extract","targeted","market rate","$2,408,000"],
+      ["SAF / Green Chemicals","1,990,000 L","$0.50/L","$995,000"],
+    ],
+    total:"$31,842,200",
+    bars:[
+      {l:"Premium Act. Carbon",p:54.8,c:"var(--grey)"},
+      {l:"Purified Vinegar",p:22.3,c:"var(--teal)"},
+      {l:"Furfural",p:7.6,c:"var(--purple)"},
+      {l:"Electricity",p:7.4,c:"var(--gold)"},
+      {l:"SAF / Green Chem",p:3.1,c:"var(--blue)"},
+      {l:"Biofuel",p:4.8,c:"var(--amber)"},
+    ],
+    notes:["All char activated to premium grade","Full vinegar purification + bottling","Furfural extraction operational","Green fracking fluid market live","SAF market developed","All on-site refining upgrades active"]
+  }
+};
+
+function show(key,btn){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const s=D[key];
+  document.getElementById('rtb').innerHTML=s.rows.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--dim)">${r[1]}</td><td style="color:var(--text)">${r[2]}</td><td style="color:var(--green)">${r[3]}</td></tr>`).join('')+`<tr class="tot"><td colspan="3">ESTIMATED ANNUAL TOTAL</td><td>${s.total}</td></tr>`;
+  document.getElementById('bch').innerHTML=s.bars.map(b=>`<div class="bar-row"><div class="bar-lbl">${b.l}</div><div class="bar-track"><div class="bar-fill" style="width:${b.p}%;background:${b.c}"><span>${b.p.toFixed(1)}%</span></div></div></div>`).join('');
+  document.getElementById('assum').innerHTML=s.notes.map(n=>`• ${n}<br>`).join('');
+}
+window.addEventListener('DOMContentLoaded',()=>show('base',document.querySelector('.stab')));
+</script>
+
+</body>
+</html>
